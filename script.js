@@ -14,11 +14,10 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
 
 // Form submission handling
 const form = document.querySelector('.waitlist-form');
-const submitBtn = document.querySelector('.btn-submit');
+const submitBtn = document.querySelector('.waitlist-form .btn-primary');
 
 if (form) {
     form.addEventListener('submit', function(e) {
-        // Let the form submit to Mailchimp, but provide feedback
         const email = form.querySelector('input[name="EMAIL"]');
         
         // Basic email validation
@@ -34,7 +33,7 @@ if (form) {
 
         // Show loading state
         const originalText = submitBtn.textContent;
-        submitBtn.textContent = 'Joining...';
+        submitBtn.textContent = 'JOINING...';
         submitBtn.disabled = true;
 
         // Reset after 2 seconds
@@ -55,13 +54,13 @@ function isValidEmail(email) {
 window.addEventListener('scroll', () => {
     const navbar = document.querySelector('.navbar');
     if (window.scrollY > 50) {
-        navbar.style.boxShadow = '0 4px 20px rgba(233, 69, 96, 0.15)';
+        navbar.style.boxShadow = '0 4px 20px rgba(75, 159, 212, 0.15)';
     } else {
-        navbar.style.boxShadow = '0 2px 10px rgba(233, 69, 96, 0.1)';
+        navbar.style.boxShadow = '0 2px 10px rgba(75, 159, 212, 0.1)';
     }
 });
 
-// Animate elements on scroll (optional)
+// Animate elements on scroll
 const observerOptions = {
     threshold: 0.1,
     rootMargin: '0px 0px -100px 0px'
@@ -84,5 +83,4 @@ document.querySelectorAll('.about-card').forEach(card => {
     observer.observe(card);
 });
 
-// Log to console for debugging (optional)
-console.log('Hooplab Soul - Landing page loaded successfully');
+console.log('Hoop Lab - Premium basketball training loaded');
